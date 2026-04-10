@@ -1,0 +1,12 @@
+{
+  "Common": {
+    "title": "Takamul Technologies",
+    "search": "Search...",
+    "subscribe": "Subscribe"
+  },
+  "Navbar": {
+    "home": "Home",
+    "services": "Services",
+    "team": "Our Team"
+  }
+}
