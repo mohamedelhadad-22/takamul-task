@@ -14,7 +14,7 @@ interface ButtonBaseProps {
   id?: string;
 }
 
-// When used as a link
+
 interface ButtonLinkProps extends ButtonBaseProps {
   href: string;
   onClick?: () => void;
@@ -22,7 +22,7 @@ interface ButtonLinkProps extends ButtonBaseProps {
   disabled?: never;
 }
 
-// When used as a button
+
 interface ButtonActionProps extends ButtonBaseProps {
   href?: never;
   onClick?: () => void;
@@ -64,7 +64,6 @@ export default function Button({
     className,
   );
 
-  // Render as Link
   if (href !== undefined) {
     return (
       <Link href={href} className={classes} id={id} onClick={onClick}>
@@ -73,7 +72,6 @@ export default function Button({
     );
   }
 
-  // Render as button
   const { type = "button", disabled } = rest as ButtonActionProps;
   return (
     <button
