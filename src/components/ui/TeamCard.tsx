@@ -11,8 +11,7 @@ export default function TeamCard({ member }: TeamCardProps) {
   const t = useTranslations("OurTeam");
 
   return (
-    <div className="flex flex-col items-center justify-center p-4">
-
+    <div className="flex flex-col items-center justify-center p-4 cursor-pointer group/card">
       <div className="relative w-full max-w-[320px] aspect-[4/3] bg-[#694432] mb-5 group overflow-hidden">
         <Image
           src={member.imageUrl}

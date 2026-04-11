@@ -22,7 +22,7 @@ export default function NewsletterForm() {
 
   const handleSubmit = async (
     values: NewsletterValues,
-    { setSubmitting, resetForm }: FormikHelpers<NewsletterValues>
+    { setSubmitting, resetForm }: FormikHelpers<NewsletterValues>,
   ) => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -38,11 +38,6 @@ export default function NewsletterForm() {
 
   return (
     <div className="w-full max-w-sm flex flex-col items-center lg:items-end">
-      {/* Frame 2 overlay text in figma design */}
-      <span className="text-white/20 text-xs mb-1 w-full text-start px-2 hidden md:block">
-        Frame 2
-      </span>
-
       <Formik
         initialValues={{ email: "" }}
         validationSchema={validationSchema}
