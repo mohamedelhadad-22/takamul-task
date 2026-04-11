@@ -10,7 +10,6 @@ import Button from "@/components/ui/Button";
 import { HeroSlide } from "@/types/hero";
 import { cn } from "@/lib/utils";
 
-// Dummy data representing API response from CMS
 const SLIDES_MOCK: HeroSlide[] = [
   {
     id: "slide-1",
@@ -46,7 +45,7 @@ export default function HeroSection() {
   const locale = useLocale();
   const dir = locale === "ar" ? "rtl" : "ltr";
 
-  // Setup Embla Carousel with Autoplay Plugin
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, direction: dir }, 
     [Autoplay({ delay: 6000, stopOnInteraction: false })],
@@ -57,9 +56,6 @@ export default function HeroSection() {
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
   }, [emblaApi]);
-
-  // Use a right arrow for extra reusability if needed, though design only shows left arrow
-  // Actually, left arrow in LTR goes left, in RTL we can reverse logic.
 
   const scrollTo = useCallback(
     (index: number) => {
@@ -82,7 +78,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative w-full h-[800px] flex items-center overflow-hidden bg-black">
-      {/* Floating Map Marker Icon "A" - Stays static on top of slider */}
+
       <div className="absolute top-[35%] start-[55%] z-20 transform -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 pointer-events-none">
         <div className="relative flex items-center justify-center w-10 h-10 bg-accent-gold rounded-full shadow-[0_4px_20px_rgba(201,169,110,0.5)]">
           <span className="text-primary-dark font-bold text-lg leading-none pt-1">
@@ -174,10 +170,10 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Global Slider Controls (Absolute on top of active slide) */}
+
       <div className="absolute start-4 lg:start-8 top-1/2 -translate-y-1/2 mt-10 z-20">
         <div className="flex flex-col items-center gap-12">
-          {/* We handle RTL in the icon via tailwind */}
+
           <button
             onClick={scrollPrev}
             className="text-white hover:text-accent-gold transition-colors p-2"
