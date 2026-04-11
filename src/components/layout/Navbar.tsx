@@ -18,7 +18,7 @@ import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import LanguageToggle from "@/components/ui/LanguageToggle";
 import ServicesDropdown from "@/components/layout/ServicesDropdown";
-import SearchOverlay from "@/components/layout/SearchOverlay";
+import NavbarSearch from "@/components/layout/NavbarSearch";
 import MobileMenu from "@/components/layout/MobileMenu";
 
 export default function Navbar() {
@@ -95,15 +95,8 @@ export default function Navbar() {
 
             {/* Right: Actions */}
             <div className="flex items-center gap-5">
-              {/* Search Icon (Desktop) */}
-              <button
-                onClick={() => dispatch(toggleSearch())}
-                className="hidden lg:flex text-white/80 hover:text-accent-gold transition-colors duration-200 cursor-pointer"
-                aria-label="Search"
-                id="search-toggle"
-              >
-                <Search size={18} strokeWidth={1.8} />
-              </button>
+              {/* Expanding Inline Search (Desktop) */}
+              <NavbarSearch />
 
               {/* Language Toggle (Desktop) */}
               <div className="hidden lg:flex">
@@ -138,9 +131,6 @@ export default function Navbar() {
             isOpen={isServicesOpen}
             onClose={handleServicesClose}
           />
-
-          {/* Search Overlay — contained within max-w-[1400px] */}
-          <SearchOverlay />
         </div>
       </nav>
 
