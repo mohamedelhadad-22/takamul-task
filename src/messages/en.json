@@ -61,5 +61,24 @@
       "pos3": "POSITION HERE",
       "pos4": "POSITION HERE"
     }
+  },
+  "Testimonials": {
+    "title": "What our clients are saying",
+    "subtitle": "Our clients range from individual investors, to local, international as well as fortune 500 companies. Our clients range from individual investors, to local, international as well as fortune 500 companies.",
+    "quotes": {
+      "quote1": "\"With the help of the hospitable staff of Al Safar and Partners I was able to get my work done without any hassle. The help I received helped me a great deal to overcome the issues that I faced. I was always updated about my case and my queries never went unanswered.\"",
+      "quote2": "\"The professionalism and dedication tracking my case were exceptional. Every detail was meticulously handled, resulting in an incredibly smooth and successful outcome.\"",
+      "quote3": "\"Their expertise spans far beyond traditional methods. Innovative approaches and a genuinely committed team made all the difference in my long-term planning.\""
+    },
+    "names": {
+      "name1": "Mohammed Saif",
+      "name2": "Ahmed Hassan",
+      "name3": "Sarah Miller"
+    },
+    "positions": {
+      "pos1": "CEO/Company",
+      "pos2": "Managing Director",
+      "pos3": "Founder"
+    }
   }
 }
