@@ -29,16 +29,16 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${cairo.variable}`}
     >
       <body
-        className={`antialiased ${locale === "ar" ? "font-cairo" : "font-inter"}`}
+        className={`antialiased ${locale === "ar" ? "font-cairo" : "font-inter"} `}
       >
         <StoreProvider>
           <NextIntlClientProvider messages={messages}>
-            <div className="flex min-h-screen flex-col">
+            <div className="flex min-h-screen flex-col bg-[#fff]">
               <Navbar />
 
               <main className="flex-grow">{children}</main>
 
-              <Footer />
+              <Footer className="mt-14" />
             </div>
           </NextIntlClientProvider>
         </StoreProvider>

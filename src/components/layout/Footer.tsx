@@ -2,12 +2,17 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import NewsletterForm from "@/components/forms/NewsletterForm";
+import { cn } from "@/lib/utils";
 
-export default function Footer() {
+interface FooterProps {
+  className?: string;
+}
+
+export default function Footer({ className }: FooterProps) {
   const t = useTranslations("Footer");
 
   return (
-    <footer className="w-full bg-[#40271D] pt-16 pb-8 border-t border-[#40271D]">
+    <footer className={cn("w-full bg-[#40271D] pt-16 pb-8 border-t border-[#40271D]", className)}>
       <div className="container mx-auto px-4 md:px-8">
         
         {/* Top Row */}

@@ -14,9 +14,9 @@ import { ServiceFilterType, ServiceItemType } from "@/types/service";
 import { TeamMember } from "@/types/team";
 
 const MOCK_SERVICES: ServiceItemType[] = [
-  { id: 1, titleKey: "item1", link: "#" },
-  { id: 2, titleKey: "item2", link: "#" },
-  { id: 3, titleKey: "item3", link: "#" },
+  { id: 1, titleKey: "item1", link: "/services/legal-consultation" },
+  { id: 2, titleKey: "item2", link: "/services/legal-consultation" },
+  { id: 3, titleKey: "item3", link: "/services/legal-consultation" },
 ];
 
 const MOCK_TEAM_MEMBERS: TeamMember[] = [
