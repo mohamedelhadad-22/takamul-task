@@ -34,7 +34,6 @@ export default async function LocaleLayout({
         <StoreProvider>
           <NextIntlClientProvider messages={messages}>
             <div className="flex min-h-screen flex-col">
-              {/* Navbar is self-positioned (fixed + sticky on scroll) */}
               <Navbar />
 
               <main className="flex-grow">{children}</main>

@@ -5,7 +5,7 @@ export const NAV_LINKS: NavLink[] = [
   { key: "aboutUs", href: "#" },
   { key: "services", href: "#", hasDropdown: true },
   { key: "blog", href: "#" },
-  { key: "ourTeam", href: "#team" },
+  { key: "ourTeam", href: "/services" },
   { key: "contactUs", href: "#" },
 ];
 

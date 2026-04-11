@@ -24,10 +24,8 @@ export default function NewsletterForm() {
     values: NewsletterValues,
     { setSubmitting, resetForm }: FormikHelpers<NewsletterValues>
   ) => {
-    // Simulate API call best practice
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      // console.log("Newsletter subscription:", values.email);
       setIsSuccess(true);
       resetForm();
       setTimeout(() => setIsSuccess(false), 3000);

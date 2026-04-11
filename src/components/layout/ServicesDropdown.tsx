@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SERVICE_COLUMNS } from "@/data/navigation";
 import { useRef, useEffect } from "react";
+import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 interface ServicesDropdownProps {
@@ -77,6 +78,21 @@ export default function ServicesDropdown({
             ))}
           </div>
         ))}
+      </div>
+
+      <div className="w-full bg-black/20 py-4 flex justify-center border-t border-white/5">
+        <Button
+          href="/services"
+          onClick={onClose}
+          variant="outline"
+          size="sm"
+          className="group px-6 text-sm hover:bg-accent-gold hover:border-accent-gold hover:text-white transition-all duration-300"
+        >
+          {t("viewAll")}
+          <span className="inline-block ms-1.5 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180">
+            &rarr;
+          </span>
+        </Button>
       </div>
     </div>
   );

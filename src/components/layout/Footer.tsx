@@ -50,7 +50,7 @@ export default function Footer() {
             <Link href="#" className="hover:text-accent-gold transition-colors block">
               {t("links.social")}
             </Link>
-            <Link href="#" className="hover:text-accent-gold transition-colors block">
+            <Link href="/services" className="hover:text-accent-gold transition-colors block">
               {t("links.services")}
             </Link>
           </div>

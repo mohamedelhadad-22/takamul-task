@@ -18,6 +18,7 @@
     "contactUs": "Contacts us"
   },
   "Services": {
+    "viewAll": "View All Services",
     "legalConsultation": "Legal Consultation Services",
     "foreignInvestment": "Foreign Investment Services",
     "contracts": "Contracts",
@@ -98,5 +99,22 @@
       "services": "Our Services"
     },
     "copyright": "© 2024 . All rights reserved."
+  },
+  "ServicesPage": {
+    "headerTitle": "Our Services",
+    "back": "Back",
+    "filters": {
+      "team": "Team",
+      "services": "Services"
+    },
+    "readMore": "Read more",
+    "pagination": "Pagination",
+    "items": {
+      "item1": "Law Firm is one of the leading legal offices",
+      "item2": "Law Firm is one of the leading legal offices",
+      "item3": "Law Firm is one of the leading legal offices",
+      "item4": "Law Firm is one of the leading legal offices",
+      "item5": "Law Firm is one of the leading legal offices"
+    }
   }
 }
