@@ -79,15 +79,6 @@ export default function HeroSection() {
   return (
     <section className="relative w-full h-[800px] flex items-center overflow-hidden bg-black">
 
-      <div className="absolute top-[35%] start-[55%] z-20 transform -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 pointer-events-none">
-        <div className="relative flex items-center justify-center w-10 h-10 bg-accent-gold rounded-full shadow-[0_4px_20px_rgba(201,169,110,0.5)]">
-          <span className="text-primary-dark font-bold text-lg leading-none pt-1">
-            A
-          </span>
-          <div className="absolute -bottom-2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-accent-gold" />
-        </div>
-      </div>
-
       {/* Embla Viewport */}
       <div className="overflow-hidden w-full h-full" ref={emblaRef}>
         <div className="flex h-full w-full">

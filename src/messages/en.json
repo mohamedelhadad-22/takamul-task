@@ -45,5 +45,21 @@
     "title3": "Third Slide Title",
     "description3": "And this is the dummy text for the third slide showing off more features.",
     "readMore": "Read More"
+  },
+  "OurTeam": {
+    "title": "Our Team",
+    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
+    "memberNames": {
+      "name1": "Name Here",
+      "name2": "Name Here",
+      "name3": "Name Here",
+      "name4": "Name Here"
+    },
+    "positions": {
+      "pos1": "POSITION HERE",
+      "pos2": "POSITION HERE",
+      "pos3": "POSITION HERE",
+      "pos4": "POSITION HERE"
+    }
   }
 }
