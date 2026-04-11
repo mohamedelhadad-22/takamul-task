@@ -1,6 +1,8 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { Inter, Cairo } from "next/font/google";
+import StoreProvider from "@/providers/StoreProvider";
+import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 
 // Font configuration
@@ -26,19 +28,20 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${cairo.variable}`}
     >
       <body
-        className={`bg-white text-black antialiased ${locale === "ar" ? "font-cairo" : "font-inter"}`}
+        className={`antialiased ${locale === "ar" ? "font-cairo" : "font-inter"}`}
       >
-        <NextIntlClientProvider messages={messages}>
-          <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur">
-              Navbar
-            </header>
+        <StoreProvider>
+          <NextIntlClientProvider messages={messages}>
+            <div className="flex min-h-screen flex-col">
+              {/* Navbar is self-positioned (fixed + sticky on scroll) */}
+              <Navbar />
 
-            <main className="flex-grow">{children}</main>
+              <main className="flex-grow">{children}</main>
 
-            <footer className="bg-primary-dark text-white">Footer</footer>
-          </div>
-        </NextIntlClientProvider>
+              <footer className="bg-primary-dark text-white p-8">Footer</footer>
+            </div>
+          </NextIntlClientProvider>
+        </StoreProvider>
       </body>
     </html>
   );

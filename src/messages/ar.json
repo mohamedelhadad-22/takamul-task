@@ -1,12 +1,40 @@
 {
   "Common": {
-    "title": "تكامل للتقنية",
+    "title": "آي أو تك",
     "search": "بحث...",
-    "subscribe": "اشترك الآن"
+    "subscribe": "اشترك الآن",
+    "bookAppointment": "حجز موعد",
+    "language": "En",
+    "languageAr": "عربي",
+    "searchPlaceholder": "عن ماذا تبحث؟",
+    "close": "إغلاق"
   },
   "Navbar": {
     "home": "الرئيسية",
+    "aboutUs": "من نحن",
     "services": "الخدمات",
-    "team": "فريقنا"
+    "blog": "المدونة",
+    "ourTeam": "فريقنا",
+    "contactUs": "اتصل بنا"
+  },
+  "Services": {
+    "legalConsultation": "خدمات الاستشارات القانونية",
+    "foreignInvestment": "خدمات الاستثمار الأجنبي",
+    "contracts": "العقود",
+    "notarization": "التوثيق",
+    "insurance": "التأمين",
+    "litigationDefense": "التقاضي والدفاع في جميع القضايا",
+    "banksFinancial": "البنوك والمؤسسات المالية",
+    "corporateGovernance": "خدمات حوكمة الشركات",
+    "companiesLiquidation": "تصفية الشركات",
+    "internalRegulations": "اللوائح الداخلية للشركات",
+    "companiesInstitutions": "خدمات الشركات والمؤسسات",
+    "arbitration": "التحكيم",
+    "intellectualProperty": "الملكية الفكرية",
+    "corporateRestructuring": "إعادة هيكلة الشركات وتنظيمها",
+    "establishingCompanies": "تأسيس الشركات الوطنية والأجنبية",
+    "commercialAgencies": "الوكالات التجارية",
+    "supportingVision": "دعم رؤية 2030",
+    "estates": "العقارات"
   }
 }

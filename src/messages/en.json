@@ -1,12 +1,40 @@
 {
   "Common": {
-    "title": "Takamul Technologies",
+    "title": "IO TECH",
     "search": "Search...",
-    "subscribe": "Subscribe"
+    "subscribe": "Subscribe",
+    "bookAppointment": "Book Appointment",
+    "language": "En",
+    "languageAr": "Ar",
+    "searchPlaceholder": "What are you looking for?",
+    "close": "Close"
   },
   "Navbar": {
     "home": "Home",
+    "aboutUs": "About us",
     "services": "Services",
-    "team": "Our Team"
+    "blog": "Blog",
+    "ourTeam": "Our Team",
+    "contactUs": "Contacts us"
+  },
+  "Services": {
+    "legalConsultation": "Legal Consultation Services",
+    "foreignInvestment": "Foreign Investment Services",
+    "contracts": "Contracts",
+    "notarization": "Notarization",
+    "insurance": "Insurance",
+    "litigationDefense": "Litigation and Defense in All Cases",
+    "banksFinancial": "Banks and Financial Institutions",
+    "corporateGovernance": "Corporate Governance Services",
+    "companiesLiquidation": "Companies Liquidation",
+    "internalRegulations": "Internal Regulations for Companies",
+    "companiesInstitutions": "Services for Companies and Institutions",
+    "arbitration": "Arbitration",
+    "intellectualProperty": "Intellectual Property",
+    "corporateRestructuring": "Corporate Restructuring and Reorganization",
+    "establishingCompanies": "Establishing National and Foreign Companies",
+    "commercialAgencies": "Commercial Agencies",
+    "supportingVision": "Supporting Vision 2030",
+    "estates": "Estates"
   }
 }
