@@ -36,5 +36,14 @@
     "commercialAgencies": "Commercial Agencies",
     "supportingVision": "Supporting Vision 2030",
     "estates": "Estates"
+  },
+  "Hero": {
+    "title": "Lorem Ipsum",
+    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
+    "title2": "Second Slide Title",
+    "description2": "This is dummy text for the second slide describing some other cool consulting services.",
+    "title3": "Third Slide Title",
+    "description3": "And this is the dummy text for the third slide showing off more features.",
+    "readMore": "Read More"
   }
 }

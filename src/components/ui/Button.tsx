@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "outline" | "filled";
+type ButtonVariant = "outline" | "filled" | "white";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonBaseProps {
@@ -43,6 +43,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border border-white/80 text-white bg-transparent hover:bg-white/10 hover:border-white",
   filled:
     "border border-accent-gold bg-accent-gold text-primary-dark hover:bg-accent-gold/90",
+  white:
+    "bg-white text-primary-dark font-medium hover:bg-gray-100",
 };
 
 export default function Button({
