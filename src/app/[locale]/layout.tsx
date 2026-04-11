@@ -3,6 +3,7 @@ import { getMessages } from "next-intl/server";
 import { Inter, Cairo } from "next/font/google";
 import StoreProvider from "@/providers/StoreProvider";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 // Font configuration
@@ -38,7 +39,7 @@ export default async function LocaleLayout({
 
               <main className="flex-grow">{children}</main>
 
-              <footer className="bg-primary-dark text-white p-8">Footer</footer>
+              <Footer />
             </div>
           </NextIntlClientProvider>
         </StoreProvider>

@@ -80,5 +80,23 @@
       "pos2": "Managing Director",
       "pos3": "Founder"
     }
+  },
+  "Footer": {
+    "contacts": "Contacts",
+    "emailPlaceholder": "Email",
+    "subscribe": "Subscribe",
+    "successMessage": "Subscribed successfully!",
+    "validation": {
+      "requiredEmail": "Email address is required",
+      "invalidEmail": "Please enter a valid email address"
+    },
+    "links": {
+      "about": "About",
+      "strategy": "Our Strategy",
+      "advantages": "Our Advantages",
+      "social": "Social Responsibility",
+      "services": "Our Services"
+    },
+    "copyright": "© 2024 . All rights reserved."
   }
 }

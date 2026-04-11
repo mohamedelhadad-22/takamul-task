@@ -80,5 +80,23 @@
       "pos2": "المدير العام",
       "pos3": "المؤسس"
     }
+  },
+  "Footer": {
+    "contacts": "تواصل معنا",
+    "emailPlaceholder": "البريد الإلكتروني",
+    "subscribe": "اشترك",
+    "successMessage": "تم الاشتراك بنجاح!",
+    "validation": {
+      "requiredEmail": "البريد الإلكتروني مطلوب",
+      "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
+    },
+    "links": {
+      "about": "من نحن",
+      "strategy": "استراتيجيتنا",
+      "advantages": "مميزاتنا",
+      "social": "المسؤولية الاجتماعية",
+      "services": "خدماتنا"
+    },
+    "copyright": "© 2024 . جميع الحقوق محفوظة."
   }
 }
