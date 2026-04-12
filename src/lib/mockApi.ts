@@ -110,3 +110,72 @@ export const fetchServiceDetails = async (id: string, locale: string): Promise<S
   
   return service || null;
 };
+
+// Global Search Mock API
+import { SearchResult } from "@/types/search";
+
+export const fetchGlobalSearch = async (query: string, locale: string): Promise<SearchResult[]> => {
+  await new Promise(resolve => setTimeout(resolve, 700));
+
+  if (!query || query.trim() === "") return [];
+
+  const lowerQuery = query.toLowerCase();
+  const results: SearchResult[] = [];
+
+  // 1. Check services
+  const localizedDb = mockDatabase[locale] || mockDatabase["en"];
+  Object.values(localizedDb).forEach(service => {
+    if (
+      service.title.toLowerCase().includes(lowerQuery) || 
+      (service.headerIntro && service.headerIntro.toLowerCase().includes(lowerQuery))
+    ) {
+      results.push({
+        id: String(service.id),
+        type: "service",
+        title: service.title,
+        snippet: service.headerIntro ? service.headerIntro.substring(0, 120) + "..." : "",
+        href: `/services/${service.id}`
+      });
+    }
+  });
+
+  // 2. Add some fake team/news data for demonstration if query loosely matches
+  if (locale === "ar" && ("فريق".includes(lowerQuery) || "محمد".includes(lowerQuery))) {
+    results.push({
+      id: "team-m",
+      type: "team",
+      title: "محمد الحداد - محامي أول",
+      snippet: "خبير في تأسيس الشركات والقضايا التجارية ولديه خبرة تزيد عن 10 سنوات.",
+      href: "/services?filter=team"
+    });
+  } else if (locale === "en" && ("team".includes(lowerQuery) || "mohamed".includes(lowerQuery))) {
+    results.push({
+      id: "team-m",
+      type: "team",
+      title: "Mohamed Elhadad - Senior Lawyer",
+      snippet: "Expert in company establishment and commercial disputes with over 10 years of experience.",
+      href: "/services?filter=team"
+    });
+  }
+
+  // 3. Fake generic page match
+  if (locale === "ar" && "اتصل".includes(lowerQuery)) {
+    results.push({
+      id: "page-contact",
+      type: "page",
+      title: "اتصل بنا",
+      snippet: "تواصل معنا للحصول على استشارة قانونية...",
+      href: "/contact"
+    });
+  } else if (locale === "en" && "contact".includes(lowerQuery)) {
+    results.push({
+      id: "page-contact",
+      type: "page",
+      title: "Contact Us",
+      snippet: "Get in touch with us for a legal consultation...",
+      href: "/contact"
+    });
+  }
+
+  return results;
+};

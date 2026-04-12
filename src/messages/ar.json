@@ -7,7 +7,20 @@
     "language": "En",
     "languageAr": "عربي",
     "searchPlaceholder": "عن ماذا تبحث؟",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "searchResults": "نتائج البحث",
+    "loadingSearch": "جاري البحث...",
+    "startSearching": "ابدأ البحث",
+    "enterKeyword": "الرجاء كتابة كلمة مفتاحية في شريط البحث أعلاه لاستكشاف خدماتنا وأعضاء فريقنا.",
+    "noResults": "لم يتم العثور على نتائج",
+    "noResultsDesc": "لم نتمكن من العثور على أي شيء يطابق بحثك. حاول تعديل كلمات البحث.",
+    "found": "تم العثور على",
+    "results": "نتائج",
+    "readMore": "اقرأ المزيد",
+    "badgeService": "الخدمة",
+    "badgeTeam": "عضو الفريق",
+    "badgeNews": "أخبار",
+    "badgePage": "صفحة"
   },
   "Navbar": {
     "home": "الرئيسية",
