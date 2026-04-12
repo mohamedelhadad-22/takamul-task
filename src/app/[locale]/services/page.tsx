@@ -23,7 +23,6 @@ export default async function ServicesPage({
   const activeFilter = sp.filter === "team" ? "team" : "services";
   const currentPage = parseInt((sp.page as string) || "1", 10);
 
-  // Fetch data
   const teamsData = activeFilter === "team" ? await getTeamsData(locale) : [];
   const servicesRes = activeFilter === "services" ? await getServicesList(locale, currentPage) : { data: [], meta: null };
   const currentList = servicesRes.data;

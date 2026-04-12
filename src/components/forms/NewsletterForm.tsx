@@ -58,7 +58,7 @@ export default function NewsletterForm() {
         validateOnChange={true}
       >
         {({ errors, touched, isSubmitting }) => (
-          <Form className="relative w-full flex flex-end">
+          <Form className="relative w-full flex flex-end justify-end">
             <div className="relative w-[300px] h-12 bg-white rounded-md flex overflow-hidden border border-transparent focus-within:border-accent-gold transition-colors">
               <Field
                 type="email"
@@ -77,7 +77,6 @@ export default function NewsletterForm() {
               </div>
             </div>
 
-            {/* Error Message Positioning */}
             {errors.email && touched.email ? (
               <div className="absolute top-full mt-1 start-1 text-red-400 text-xs text-start w-full">
                 {errors.email}

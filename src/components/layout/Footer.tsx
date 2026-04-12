@@ -15,7 +15,6 @@ export default function Footer({ className }: FooterProps) {
     <footer className={cn("w-full bg-[#40271D] pt-16 pb-8 border-t border-[#40271D]", className)}>
       <div className="container mx-auto px-4 md:px-8">
         
-        {/* Top Row */}
         <div className="flex flex-col lg:flex-row justify-end items-center gap-10 lg:gap-20">
           <NewsletterForm />
           
@@ -37,12 +36,10 @@ export default function Footer({ className }: FooterProps) {
           </div>
         </div>
 
-        {/* Divider */}
         <div className="w-full h-px bg-white/20 my-10" />
 
-        {/* Bottom Row */}
         <div className="flex flex-col lg:flex-row justify-between items-center gap-6">
-          <div className="flex flex-wrapjustify-center lg:justify-start gap-6 lg:gap-10 text-white/90 text-sm">
+          <div className="flex flex-wrap justify-center lg:justify-start gap-6 lg:gap-10 text-white/90 text-sm">
             <Link href="#" className="hover:text-accent-gold transition-colors block">
               {t("links.about")}
             </Link>

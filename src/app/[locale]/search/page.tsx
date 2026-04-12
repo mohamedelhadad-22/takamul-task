@@ -26,7 +26,6 @@ export default function SearchResultsPage({
   const [hasSearched, setHasSearched] = useState(false);
 
   useEffect(() => {
-    // If the query changed from URL
     if (initialQuery !== query) {
       setQuery(initialQuery);
     }

@@ -20,7 +20,6 @@ export default function ServicesDropdown({
   const locale = useLocale();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close on click outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -37,7 +36,6 @@ export default function ServicesDropdown({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen, onClose]);
 
-  // Close on Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -66,16 +64,25 @@ export default function ServicesDropdown({
       >
         {SERVICE_COLUMNS.map((column, colIndex) => (
           <div key={colIndex} className="flex flex-col gap-4">
-            {column.items.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                onClick={onClose}
-                className="text-white/80 text-[13px] leading-relaxed hover:text-white transition-colors duration-200 block"
-              >
-                {t(service.key)}
-              </Link>
-            ))}
+            {column.items.map((service) =>
+              service.slug ? (
+                <Link
+                  key={service.key}
+                  href={`/services/${service.slug}`}
+                  onClick={onClose}
+                  className="text-white/80 text-[13px] leading-relaxed hover:text-white transition-colors duration-200 block"
+                >
+                  {t(service.key)}
+                </Link>
+              ) : (
+                <span
+                  key={service.key}
+                  className="text-white/40 text-[13px] leading-relaxed block cursor-default"
+                >
+                  {t(service.key)}
+                </span>
+              )
+            )}
           </div>
         ))}
       </div>

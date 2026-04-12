@@ -53,7 +53,6 @@ export default function NavbarSearch() {
 
   return (
     <div className="hidden lg:flex relative items-center justify-end h-full">
-      {/* Search Toggle Icon when Closed */}
       <button
         type="button"
         onClick={() => dispatch(toggleSearch())}
@@ -66,7 +65,6 @@ export default function NavbarSearch() {
         <Search size={18} strokeWidth={1.8} />
       </button>
 
-      {/* Expanding Form when Opened */}
       <div 
         className={cn(
           "overflow-hidden transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex items-center justify-end",

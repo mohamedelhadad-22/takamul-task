@@ -18,7 +18,6 @@ const uiSlice = createSlice({
   reducers: {
     toggleMobileMenu: (state) => {
       state.isMobileMenuOpen = !state.isMobileMenuOpen;
-      // Close others when mobile menu opens
       if (state.isMobileMenuOpen) {
         state.isSearchOpen = false;
         state.isServicesDropdownOpen = false;
@@ -29,7 +28,6 @@ const uiSlice = createSlice({
     },
     toggleSearch: (state) => {
       state.isSearchOpen = !state.isSearchOpen;
-      // Close others when search opens
       if (state.isSearchOpen) {
         state.isMobileMenuOpen = false;
         state.isServicesDropdownOpen = false;

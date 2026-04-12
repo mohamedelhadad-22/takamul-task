@@ -27,7 +27,6 @@ export default function MobileMenu() {
 
   return (
     <>
-      {/* Backdrop */}
       <div
         className={cn(
           "fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 lg:hidden",
@@ -38,7 +37,6 @@ export default function MobileMenu() {
         onClick={handleClose}
       />
 
-      {/* Drawer */}
       <div
         className={cn(
           "fixed top-0 z-50 h-full w-[300px] bg-primary-dark transition-transform duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] lg:hidden overflow-y-auto",
@@ -50,7 +48,6 @@ export default function MobileMenu() {
               : "-translate-x-full",
         )}
       >
-        {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-white/10">
           <span className="text-white font-semibold text-lg">
             {tCommon("title")}
@@ -64,7 +61,6 @@ export default function MobileMenu() {
           </button>
         </div>
 
-        {/* Nav Links */}
         <nav className="p-5 flex flex-col gap-1">
           {NAV_LINKS.map((link) => (
             <div key={link.key}>
@@ -82,7 +78,6 @@ export default function MobileMenu() {
                     )}
                   </button>
 
-                  {/* Services sub-list */}
                   <div
                     className={cn(
                       "overflow-hidden transition-all duration-300",
@@ -93,16 +88,24 @@ export default function MobileMenu() {
                   >
                     <div className="pl-4 pb-2 flex flex-col gap-1 border-l border-white/10 ml-2">
                       {SERVICE_COLUMNS.flatMap((col) => col.items).map(
-                        (service) => (
-                          <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            onClick={handleClose}
-                            className="text-white/60 hover:text-accent-gold py-2 text-[13px] transition-colors duration-200 block"
-                          >
-                            {tServices(service.key)}
-                          </Link>
-                        ),
+                        (service) =>
+                          service.slug ? (
+                            <Link
+                              key={service.key}
+                              href={`/services/${service.slug}`}
+                              onClick={handleClose}
+                              className="text-white/60 hover:text-accent-gold py-2 text-[13px] transition-colors duration-200 block"
+                            >
+                              {tServices(service.key)}
+                            </Link>
+                          ) : (
+                            <span
+                              key={service.key}
+                              className="text-white/30 py-2 text-[13px] block cursor-default"
+                            >
+                              {tServices(service.key)}
+                            </span>
+                          ),
                       )}
                     </div>
                   </div>
@@ -120,7 +123,6 @@ export default function MobileMenu() {
           ))}
         </nav>
 
-        {/* Bottom Section */}
         <div className="p-5 border-t border-white/10 mt-auto">
           <div className="flex items-center justify-between mb-4">
             <span className="text-white/50 text-sm">Language</span>

@@ -22,7 +22,7 @@ export default function SidebarFilter({
   const handleFilterClick = (filter: ServiceFilterType) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("filter", filter);
-    params.set("page", "1"); // reset page on filter change
+    params.set("page", "1");
     router.push(`${pathname}?${params.toString()}`);
   };
 

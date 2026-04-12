@@ -31,7 +31,6 @@ export default function SearchResultItem({ item }: SearchResultItemProps) {
   return (
     <div className="w-full py-6 border-b border-gray-100 last:border-b-0 flex flex-col gap-3 group">
       
-      {/* Meta Layer */}
       <div className="flex items-center gap-2 mb-1">
         <span className={cn("flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-full border", badge.color)}>
           {badge.icon}
@@ -39,7 +38,6 @@ export default function SearchResultItem({ item }: SearchResultItemProps) {
         </span>
       </div>
 
-      {/* Main Content */}
       <h3 className="text-[#3D2517] font-bold text-lg md:text-xl group-hover:text-accent-gold transition-colors ease-in-out">
         <Link href={item.href} className="block w-fit">
           {item.title}
@@ -52,7 +50,6 @@ export default function SearchResultItem({ item }: SearchResultItemProps) {
         </p>
       )}
       
-      {/* Link Action */}
       <Link 
         href={item.href} 
         className="text-[#694432] text-xs font-semibold underline decoration-[#694432] decoration-from-font underline-offset-4 hover:text-accent-gold transition-colors inline-block w-fit mt-2"

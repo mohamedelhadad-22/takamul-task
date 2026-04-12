@@ -51,17 +51,14 @@ export default function Navbar() {
         id="main-navbar"
       >
         <div className="relative max-w-[1400px] mx-auto">
-          {/* Main Bar */}
           <div
             className={cn(
               "flex items-center justify-between px-6 lg:px-10 transition-[height] duration-500",
               scrolled ? "h-[60px]" : "h-[72px]",
             )}
           >
-            {/* Logo */}
             <Logo />
 
-            {/* Center: Navigation Links (Desktop) */}
             <ul className="hidden lg:flex items-center gap-8">
               {NAV_LINKS.map((link) => (
                 <li key={link.key}>
@@ -93,17 +90,13 @@ export default function Navbar() {
               ))}
             </ul>
 
-            {/* Right: Actions */}
             <div className="flex items-center gap-5">
-              {/* Expanding Inline Search (Desktop) */}
               <NavbarSearch />
 
-              {/* Language Toggle (Desktop) */}
               <div className="hidden lg:flex">
                 <LanguageToggle />
               </div>
 
-              {/* Book Appointment Button */}
               <Button
                 href="#"
                 variant="outline"
@@ -114,7 +107,6 @@ export default function Navbar() {
                 {tCommon("bookAppointment")}
               </Button>
 
-              {/* Mobile Menu Toggle */}
               <button
                 onClick={() => dispatch(toggleMobileMenu())}
                 className="lg:hidden text-white hover:text-accent-gold transition-colors cursor-pointer"
@@ -126,7 +118,6 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Services Dropdown (Desktop) — contained within max-w-[1400px] */}
           <ServicesDropdown
             isOpen={isServicesOpen}
             onClose={handleServicesClose}
@@ -134,7 +125,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu (Drawer) */}
       <MobileMenu />
     </>
   );

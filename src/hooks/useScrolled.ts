@@ -2,10 +2,6 @@
 
 import { useState, useEffect } from "react";
 
-/**
- * Returns true once the user has scrolled past the given threshold (in pixels).
- * Uses a passive scroll listener for performance.
- */
 export function useScrolled(threshold = 50): boolean {
   const [scrolled, setScrolled] = useState(false);
 
@@ -14,7 +10,6 @@ export function useScrolled(threshold = 50): boolean {
       setScrolled(window.scrollY > threshold);
     };
 
-    // Check initial position (e.g. page refreshed while scrolled)
     handleScroll();
 
     window.addEventListener("scroll", handleScroll, { passive: true });

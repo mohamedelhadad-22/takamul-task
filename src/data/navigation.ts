@@ -12,36 +12,36 @@ export const NAV_LINKS: NavLink[] = [
 export const SERVICE_COLUMNS: ServiceColumn[] = [
   {
     items: [
-      { key: "legalConsultation", slug: "legal-consultation" },
-      { key: "foreignInvestment", slug: "foreign-investment" },
-      { key: "contracts", slug: "contracts" },
-      { key: "notarization", slug: "notarization" },
-      { key: "insurance", slug: "insurance" },
+      { key: "legalConsultation", slug: "legal-consultation-services" },
+      { key: "foreignInvestment", slug: "" },
+      { key: "contracts", slug: "" },
+      { key: "notarization", slug: "" },
+      { key: "insurance", slug: "" },
     ],
   },
   {
     items: [
-      { key: "litigationDefense", slug: "litigation-defense" },
-      { key: "banksFinancial", slug: "banks-financial" },
-      { key: "corporateGovernance", slug: "corporate-governance" },
-      { key: "companiesLiquidation", slug: "companies-liquidation" },
-      { key: "internalRegulations", slug: "internal-regulations" },
+      { key: "litigationDefense", slug: "" },
+      { key: "banksFinancial", slug: "" },
+      { key: "corporateGovernance", slug: "" },
+      { key: "companiesLiquidation", slug: "" },
+      { key: "internalRegulations", slug: "" },
     ],
   },
   {
     items: [
-      { key: "companiesInstitutions", slug: "companies-institutions" },
-      { key: "arbitration", slug: "arbitration" },
-      { key: "intellectualProperty", slug: "intellectual-property" },
-      { key: "corporateRestructuring", slug: "corporate-restructuring" },
+      { key: "companiesInstitutions", slug: "" },
+      { key: "arbitration", slug: "" },
+      { key: "intellectualProperty", slug: "" },
+      { key: "corporateRestructuring", slug: "" },
     ],
   },
   {
     items: [
-      { key: "establishingCompanies", slug: "establishing-companies" },
-      { key: "commercialAgencies", slug: "commercial-agencies" },
-      { key: "supportingVision", slug: "supporting-vision-2030" },
-      { key: "estates", slug: "estates" },
+      { key: "corporateContracts", slug: "corporate-contracts-and-supply-chain-law" },
+      { key: "commercialAgencies", slug: "" },
+      { key: "supportingVision", slug: "" },
+      { key: "estates", slug: "" },
     ],
   },
 ];

@@ -15,7 +15,6 @@ export default function LanguageToggle() {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -35,7 +34,6 @@ export default function LanguageToggle() {
       return;
     }
     
-    // next-intl automatically handles the NEXT_LOCALE cookie when replacing routes!
     startTransition(() => {
       router.replace(pathname, { locale: newLocale });
       setIsOpen(false);
@@ -51,7 +49,6 @@ export default function LanguageToggle() {
 
   return (
     <div className="relative" ref={dropdownRef}>
-      {/* Trigger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         disabled={isPending}
@@ -69,7 +66,6 @@ export default function LanguageToggle() {
         />
       </button>
 
-      {/* Dropdown Menu */}
       <div 
         className={cn(
           "absolute top-full right-0 rtl:right-auto rtl:left-0 mt-4 w-36 bg-surface-dark/95 backdrop-blur-md border border-white/10 rounded-lg shadow-xl overflow-hidden transition-all duration-300 origin-top-right rtl:origin-top-left z-50",

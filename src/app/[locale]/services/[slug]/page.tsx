@@ -42,7 +42,7 @@ export default async function ServiceDetailsPage({
           </Link>
 
           <div className="flex flex-col">
-            <h1 className="text-primary-dark font-bold md:text-4xl lg:text-5xl mb-8 text-[42px]">
+            <h1 className="text-primary-dark font-bold text-2xl md:text-4xl lg:text-5xl mb-8">
               {data.Title}
             </h1>
 

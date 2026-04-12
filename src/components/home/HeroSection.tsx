@@ -49,11 +49,10 @@ export default function HeroSection({ slides }: HeroSectionProps) {
     emblaApi.on("reInit", onSelect);
   }, [emblaApi, onSelect]);
 
-  // إذا لم يرجع السيرفر سلايدرز، نمنع الانهيار
   if (!slides || slides.length === 0) return null;
 
   return (
-    <section className="relative w-full h-[800px] flex items-center overflow-hidden bg-black">
+    <section className="relative w-full h-[500px] md:h-[600px] lg:h-[800px] flex items-center overflow-hidden bg-black">
       <div className="overflow-hidden w-full h-full" ref={emblaRef}>
         <div className="flex h-full w-full">
           {slides.map((slide, index) => {
@@ -68,17 +67,17 @@ export default function HeroSection({ slides }: HeroSectionProps) {
                 <div className="absolute inset-0 z-0 bg-[url('/assets/43dec344438e46d54ce4c7044facbd2f7368c3ad.jpg')] bg-cover bg-center">
                   <div className="absolute inset-0 bg-gradient-to-r from-[rgba(59,36,20,0.9)] to-black/60" />
                 </div>
-                <div className="container mx-auto px-4 md:px-8 relative z-10 w-full h-full flex flex-col lg:flex-row items-center justify-between mt-20">
-                  <div className="flex w-full lg:w-1/2 gap-8 items-start">
-                    <div className="flex flex-col items-center mt-[10px] gap-12 invisible lg:visible w-0 lg:w-auto">
+                <div className="container mx-auto px-5 md:px-8 relative z-10 w-full h-full flex items-center justify-center lg:justify-between pt-20">
+                  <div className="flex w-full lg:w-1/2 gap-4 lg:gap-8 items-start">
+                    <div className="hidden lg:flex flex-col items-center mt-[10px] gap-12">
                       <div className="w-8" />
                     </div>
 
-                    <div className="flex flex-col items-start gap-6 pt-2">
-                      <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
+                    <div className="flex flex-col items-start gap-4 md:gap-6 pt-2">
+                      <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white tracking-tight leading-tight">
                         {slide.Title}
                       </h1>
-                      <p className="text-white text-base md:text-lg max-w-lg leading-relaxed text-shadow-sm font-medium">
+                      <p className="text-white/90 text-sm md:text-base lg:text-lg max-w-lg leading-relaxed font-medium">
                         {slide.Description}
                       </p>
 
@@ -87,7 +86,7 @@ export default function HeroSection({ slides }: HeroSectionProps) {
                           variant="white"
                           size="lg"
                           href={slide.ButtonLink || "#"}
-                          className="mt-4 px-8 py-3 rounded-lg text-primary-dark font-semibold text-lg"
+                          className="mt-2 md:mt-4 px-6 md:px-8 py-3 rounded-lg text-primary-dark font-semibold text-base lg:text-lg"
                         >
                           {slide.ButtonText}
                         </Button>
@@ -96,15 +95,15 @@ export default function HeroSection({ slides }: HeroSectionProps) {
                   </div>
 
                   {fullImageUrl && (
-                    <div className="w-full lg:w-1/2 flex justify-end items-center mt-12 lg:mt-0 relative">
-                      <div className="relative w-[340px] h-[360px] md:w-[400px] md:h-[420px] lg:w-[460px] lg:h-[480px]">
+                    <div className="hidden lg:flex w-1/2 justify-end items-center relative">
+                      <div className="relative w-[374px] h-[374px]">
                         <div className="absolute inset-0 bg-[#694432] z-0" />
                         <Image
                           src={fullImageUrl!}
                           alt={slide.Title}
                           fill
                           className="object-cover object-bottom z-10"
-                          sizes="(max-width: 768px) 340px, (max-width: 1024px) 400px, 460px"
+                          sizes="374px"
                           priority={index === 0}
                         />
                       </div>
@@ -117,7 +116,7 @@ export default function HeroSection({ slides }: HeroSectionProps) {
         </div>
       </div>
 
-      <div className="absolute start-4 lg:start-8 top-1/2 -translate-y-1/2 mt-10 z-20">
+      <div className="absolute start-3 md:start-4 lg:start-8 top-1/2 -translate-y-1/2 mt-10 z-20 hidden md:block">
         <div className="flex flex-col items-center gap-12">
           <button
             onClick={scrollPrev}
@@ -144,6 +143,23 @@ export default function HeroSection({ slides }: HeroSectionProps) {
           </div>
         </div>
       </div>
+
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2.5 md:hidden">
+        {slides.map((_, index) => (
+          <button
+            key={`dot-mobile-${index}`}
+            onClick={() => scrollTo(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            className={cn(
+              "w-2 h-2 rounded-full transition-all duration-300",
+              index === selectedIndex
+                ? "bg-white w-6"
+                : "bg-white/40",
+            )}
+          />
+        ))}
+      </div>
     </section>
   );
 }
+

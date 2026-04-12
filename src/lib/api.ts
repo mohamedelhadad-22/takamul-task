@@ -83,7 +83,10 @@ export async function subscribeNewsletter(email: string) {
   }
 }
 
-export async function getServicesList(locale: string, page: number = 1): Promise<{ data: any[]; meta: any }> {
+export async function getServicesList(
+  locale: string,
+  page: number = 1,
+): Promise<{ data: any[]; meta: any }> {
   const endpoint = `${API_URL}/api/services?locale=${locale}&populate=*&pagination[page]=${page}&pagination[pageSize]=10`;
   try {
     const response = await fetch(endpoint, { next: { revalidate: 3600 } });
@@ -94,7 +97,7 @@ export async function getServicesList(locale: string, page: number = 1): Promise
         id: item.id,
         ...(item.attributes || item),
       })),
-      meta: json.meta
+      meta: json.meta,
     };
   } catch (error) {
     console.error("Error fetching services:", error);
@@ -102,14 +105,17 @@ export async function getServicesList(locale: string, page: number = 1): Promise
   }
 }
 
-export async function getServiceBySlug(locale: string, slug: string): Promise<any | null> {
+export async function getServiceBySlug(
+  locale: string,
+  slug: string,
+): Promise<any | null> {
   const endpoint = `${API_URL}/api/services?filters[Slug][$eq]=${slug}&locale=${locale}&populate=*`;
   try {
     const response = await fetch(endpoint, { next: { revalidate: 3600 } });
     if (!response.ok) return null;
     const json = await response.json();
     if (!json.data || json.data.length === 0) return null;
-    
+
     const item = json.data[0];
     return {
       id: item.id,
@@ -123,19 +129,22 @@ export async function getServiceBySlug(locale: string, slug: string): Promise<an
 
 import { SearchResult } from "@/types/search";
 
-export async function getGlobalSearch(query: string, locale: string): Promise<SearchResult[]> {
+export async function getGlobalSearch(
+  query: string,
+  locale: string,
+): Promise<SearchResult[]> {
   const results: SearchResult[] = [];
   if (!query) return results;
 
   const q = encodeURIComponent(query);
-  
+
   const servicesEndpoint = `${API_URL}/api/services?locale=${locale}&filters[$or][0][Title][$containsi]=${q}&filters[$or][1][Description][$containsi]=${q}`;
   const teamsEndpoint = `${API_URL}/api/teams?locale=${locale}&filters[$or][0][Name][$containsi]=${q}&filters[$or][1][Role][$containsi]=${q}`;
 
   try {
     const [servicesRes, teamsRes] = await Promise.all([
       fetch(servicesEndpoint, { next: { revalidate: 60 } }),
-      fetch(teamsEndpoint, { next: { revalidate: 60 } })
+      fetch(teamsEndpoint, { next: { revalidate: 60 } }),
     ]);
 
     if (servicesRes.ok) {
@@ -148,7 +157,7 @@ export async function getGlobalSearch(query: string, locale: string): Promise<Se
             type: "service",
             title: attr.Title,
             snippet: attr.Description?.substring(0, 120) + "..." || "",
-            href: `/${locale}/services/${attr.Slug || item.id}`
+            href: `/${locale}/services/${attr.Slug || item.id}`,
           });
         });
       }
@@ -164,7 +173,7 @@ export async function getGlobalSearch(query: string, locale: string): Promise<Se
             type: "team",
             title: attr.Name,
             snippet: attr.Role || "",
-            href: `/${locale}/services?filter=team`
+            href: `/${locale}/services?filter=team`,
           });
         });
       }
