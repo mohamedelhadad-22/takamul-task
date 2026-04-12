@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Search } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
 import SearchResultItem from "@/components/search/SearchResultItem";
-import { fetchGlobalSearch } from "@/lib/mockApi";
+import { getGlobalSearch } from "@/lib/api";
 import { SearchResult } from "@/types/search";
 
 export default function SearchResultsPage({
@@ -16,7 +16,6 @@ export default function SearchResultsPage({
   const locale = useLocale();
   const t = useTranslations("Common");
   
-  // Note: we use React.use() to unwrap async searchParams in Next.js 15
   const params = React.use(searchParams);
   const rawQuery = params?.q;
   const initialQuery = typeof rawQuery === "string" ? rawQuery : "";
@@ -44,7 +43,7 @@ export default function SearchResultsPage({
       }
       
       try {
-        const data = await fetchGlobalSearch(query, locale);
+        const data = await getGlobalSearch(query, locale);
         setResults(data);
       } catch (error) {
         console.error("Search API Error:", error);
@@ -63,7 +62,6 @@ export default function SearchResultsPage({
       <PageHeader title={query ? `${t("searchResults") || "Search Results"}: "${query}"` : (t("search") || "Search")} />
 
       <div className="container mx-auto px-4 md:px-8 py-16 lg:py-24 max-w-[1000px]">
-        {/* State 1: Loading */}
         {loading && (
           <div className="w-full flex flex-col items-center justify-center py-20 gap-4">
             <div className="w-8 h-8 rounded-full border-4 border-solid border-[#40271D] border-t-transparent animate-spin"></div>
@@ -71,7 +69,6 @@ export default function SearchResultsPage({
           </div>
         )}
 
-        {/* State 2: Empty Input entirely */}
         {!loading && !hasSearched && (
           <div className="w-full flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
             <div className="w-16 h-16 rounded-full bg-[#f3efe8] flex items-center justify-center mb-4">
@@ -84,7 +81,6 @@ export default function SearchResultsPage({
           </div>
         )}
 
-        {/* State 3: No Results Found */}
         {!loading && hasSearched && results.length === 0 && (
           <div className="w-full flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
             <div className="w-16 h-16 rounded-full bg-gray-50 flex items-center justify-center mb-4">
@@ -97,7 +93,6 @@ export default function SearchResultsPage({
           </div>
         )}
 
-        {/* State 4: Results Populated */}
         {!loading && hasSearched && results.length > 0 && (
           <div className="w-full bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-gray-100">
             <div className="mb-8 border-b border-gray-100 pb-4">
@@ -112,8 +107,6 @@ export default function SearchResultsPage({
               ))}
             </div>
 
-            {/* In a real scenario, integrate Pagination Component here */}
-            {/* <div className="mt-10"> <Pagination totalPages={5} /> </div> */}
           </div>
         )}
       </div>
