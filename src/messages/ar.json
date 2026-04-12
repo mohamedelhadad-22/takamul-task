@@ -102,7 +102,9 @@
     "successMessage": "تم الاشتراك بنجاح!",
     "validation": {
       "requiredEmail": "البريد الإلكتروني مطلوب",
-      "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
+      "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح",
+      "alreadySubscribed": "هذا البريد مسجل لدينا بالفعل!",
+      "serverError": "حدث خطأ في الخادم، يرجى المحاولة لاحقاً."
     },
     "links": {
       "about": "من نحن",

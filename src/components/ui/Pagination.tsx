@@ -1,12 +1,16 @@
+"use client";
+
 import React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  onPageChange: (page: number) => void;
+  onPageChange?: (page: number) => void;
+  useLinks?: boolean;
+  basePath?: string;
 }
 
 export default function Pagination({
@@ -14,7 +18,19 @@ export default function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const t = useTranslations("ServicesPage");
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+
+  const handlePageClick = (page: number) => {
+    if (onPageChange) {
+      onPageChange(page);
+    } else {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("page", page.toString());
+      router.push(`${pathname}?${params.toString()}`, { scroll: true });
+    }
+  };
 
   const getPageNumbers = () => {
     const pages = [];
@@ -35,58 +51,62 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex flex-col items-end gap-2 mt-12 w-full">
-       <span className="text-gray-300 text-sm">{t("pagination")}</span>
-       <div className="flex items-center gap-2">
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="p-1 px-2 text-gray-400 hover:text-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Previous Page"
-      >
-        <ChevronLeft size={16} strokeWidth={2} className="rtl:rotate-180" />
-      </button>
+    <div className="flex justify-start md:justify-end mt-12 w-full">
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => handlePageClick(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="p-1 px-1 text-gray-600 hover:text-[#3D2517] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Previous Page"
+        >
+          <ChevronLeft size={18} strokeWidth={1.5} className="rtl:rotate-180" />
+        </button>
 
-      <div className="flex items-center gap-1">
-        {getPageNumbers().map((page, index) => {
-          if (page === "...") {
+        <div className="flex items-center gap-3">
+          {getPageNumbers().map((page, index) => {
+            if (page === "...") {
+              return (
+                <span
+                  key={`ellipsis-${index}`}
+                  className="w-[30px] h-[30px] flex items-center justify-center text-gray-700 text-sm border-[1.5px] border-gray-500 rounded-[6px] tracking-widest pb-1"
+                >
+                  ...
+                </span>
+              );
+            }
+            
+            const isCurrent = page === currentPage;
             return (
-              <span
-                key={`ellipsis-${index}`}
-                className="px-2 py-1 text-gray-400 text-xs shadow-sm border border-gray-200 rounded-sm"
+              <button
+                key={page}
+                onClick={() => handlePageClick(page as number)}
+                className={cn(
+                  "flex flex-col items-center justify-start h-8 px-1 text-[15px] transition-all",
+                  isCurrent 
+                    ? "text-[#3D2517] font-medium" 
+                    : "text-gray-600 hover:text-[#3D2517]"
+                )}
               >
-                ...
-              </span>
+                <span>{page}</span>
+                {isCurrent ? (
+                  <span className="w-full h-[3px] bg-[#3D2517] rounded-full mt-1.5" />
+                ) : (
+                  <span className="w-full h-[3px] mt-1.5 opacity-0" />
+                )}
+              </button>
             );
-          }
-          
-          const isCurrent = page === currentPage;
-          return (
-            <button
-              key={page}
-              onClick={() => onPageChange(page as number)}
-              className={cn(
-                "w-7 h-7 flex items-center justify-center text-sm font-semibold transition-all transition-colors",
-                isCurrent 
-                  ? "text-primary-dark border-b-[3px] border-[#694432] pb-0.5" 
-                  : "text-gray-500 hover:text-primary-dark"
-              )}
-            >
-              {page}
-            </button>
-          );
-        })}
-      </div>
+          })}
+        </div>
 
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="p-1 px-2 text-gray-400 hover:text-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        aria-label="Next Page"
-      >
-        <ChevronRight size={16} strokeWidth={2} className="rtl:rotate-180" />
-      </button>
-    </div>
+        <button
+          onClick={() => handlePageClick(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="p-1 px-1 text-gray-600 hover:text-[#3D2517] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="Next Page"
+        >
+          <ChevronRight size={18} strokeWidth={1.5} className="rtl:rotate-180" />
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,54 +1,26 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { MoveRight, MoveLeft } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
-import { Testimonial } from "@/types/testimonial";
+import { ClientData } from "@/types/api";
 import TestimonialSlide from "@/components/ui/TestimonialSlide";
 
-const MOCK_TESTIMONIALS: Testimonial[] = [
-  {
-    id: "t1",
-    imageUrl: "/assets/2e2cf1b6f441c6f28c3b0e1e0eb4863eb80b7401.png",
-    quoteKey: "quote1",
-    nameKey: "name1",
-    positionKey: "pos1",
-  },
-  {
-    id: "t2",
-    imageUrl: "/assets/2e2cf1b6f441c6f28c3b0e1e0eb4863eb80b7401.png",
-    quoteKey: "quote2",
-    nameKey: "name2",
-    positionKey: "pos2",
-  },
-  {
-    id: "t3",
-    imageUrl: "/assets/2e2cf1b6f441c6f28c3b0e1e0eb4863eb80b7401.png",
-    quoteKey: "quote3",
-    nameKey: "name3",
-    positionKey: "pos3",
-  },
-];
-
 interface TestimonialsSectionProps {
-  initialTestimonials?: Testimonial[];
+  testimonials: ClientData[];
+  title?: string;
+  subtitle?: string;
 }
 
 export default function TestimonialsSection({
-  initialTestimonials = MOCK_TESTIMONIALS,
+  testimonials,
+  title,
+  subtitle,
 }: TestimonialsSectionProps) {
   const t = useTranslations("Testimonials");
   const locale = useLocale();
   const dir = locale === "ar" ? "rtl" : "ltr";
-
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
-
-  useEffect(() => {
-    if (initialTestimonials && initialTestimonials.length > 0) {
-      setTestimonials(initialTestimonials);
-    }
-  }, [initialTestimonials]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -66,15 +38,15 @@ export default function TestimonialsSection({
   if (!testimonials || testimonials.length === 0) return null;
 
   return (
-    <section className="py-24 bg-primary-dark w-full relative">
+    <section className="py-24 bg-primary-dark w-full relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-8">
         
         <div className="mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            {t("title")}
+            {title || t("title")}
           </h2>
           <p className="text-gray-400 text-sm md:text-base max-w-2xl leading-relaxed">
-            {t("subtitle")}
+            {subtitle || t("subtitle")}
           </p>
         </div>
 

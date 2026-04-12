@@ -30,6 +30,7 @@ export default async function LocaleLayout({
     >
       <body
         className={`antialiased ${locale === "ar" ? "font-cairo" : "font-inter"} `}
+        suppressHydrationWarning
       >
         <StoreProvider>
           <NextIntlClientProvider messages={messages}>

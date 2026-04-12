@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Formik, Form, Field, FormikHelpers } from "formik";
 import * as Yup from "yup";
 import { useTranslations } from "next-intl";
+import { subscribeNewsletter } from "@/lib/api";
 
 interface NewsletterValues {
   email: string;
@@ -22,15 +23,26 @@ export default function NewsletterForm() {
 
   const handleSubmit = async (
     values: NewsletterValues,
-    { setSubmitting, resetForm }: FormikHelpers<NewsletterValues>,
+    {
+      setSubmitting,
+      resetForm,
+      setFieldError,
+    }: FormikHelpers<NewsletterValues>,
   ) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      setIsSuccess(true);
-      resetForm();
-      setTimeout(() => setIsSuccess(false), 3000);
+      const res = await subscribeNewsletter(values.email);
+
+      if (res.success) {
+        setIsSuccess(true);
+        resetForm();
+        setTimeout(() => setIsSuccess(false), 3000);
+      } else if (res.isAlreadySubscribed) {
+        setFieldError("email", t("validation.alreadySubscribed"));
+      } else {
+        setFieldError("email", t("validation.serverError"));
+      }
     } catch (error) {
-      console.error(error);
+      setFieldError("email", t("validation.serverError"));
     } finally {
       setSubmitting(false);
     }

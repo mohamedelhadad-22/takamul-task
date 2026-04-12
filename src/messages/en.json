@@ -102,7 +102,9 @@
     "successMessage": "Subscribed successfully!",
     "validation": {
       "requiredEmail": "Email address is required",
-      "invalidEmail": "Please enter a valid email address"
+      "invalidEmail": "Please enter a valid email address",
+      "alreadySubscribed": "This email is already subscribed!",
+      "serverError": "Server error occurred. Please try again later."
     },
     "links": {
       "about": "About",
